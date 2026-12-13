@@ -1,0 +1,26 @@
+{
+  "artifact_sha256": {
+    "figures/binary_reliability.pdf": "90b774e15ebe9a15f422fdb2423a99ad73616dedfeffd9c5939520987c5f4b21",
+    "figures/slate_utility.pdf": "147c064cf0b68503ccbc571c98ae900ec38afba033f63ce78ad2268065d1e908",
+    "figures/three_class_confusion.pdf": "4aa1244d99428cc46ed3215b371dcb361d5e37df0ff55c0545b2976352b23ade",
+    "fit.json": "5b172381c03878c60524451af4d00954d7a1618e5dcf669b3f9a69b3804a44f6",
+    "prefit.json": "fb3d7e57cc1b77270b23fb2b771d200eccc9069aaad29c969f8a8a2ed1183999",
+    "results.json": "27df96fffedeb38286d2ad788cd721af121a70c9f790bbfd6372b731c0ce461b",
+    "validation_predictions.jsonl.gz": "dfdb9b2064199747142ca5a4402a239aae006328a15b8815be6c48eacae3277d"
+  },
+  "distinct_validation_prompts": 58,
+  "pythonhashseed": [
+    37,
+    128
+  ],
+  "seconds": [
+    0.6964412080124021,
+    0.68169720901642
+  ],
+  "test_prediction_rows": 0,
+  "validation_prediction_rows": 3677,
+  "verified_metrics": [
+    "prompt-weighted log loss",
+    "prompt-weighted accuracy"
+  ]
+}

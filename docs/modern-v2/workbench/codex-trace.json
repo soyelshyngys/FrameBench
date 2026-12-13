@@ -1,0 +1,146 @@
+{
+  "client": "codex-cli 0.177.3",
+  "transport": "stdio",
+  "temporary_database": true,
+  "events_sha256": "affd01945e264ef44e54fa8e533f2b1403e00f236fdeedd2ddd3b70f9c41d31d",
+  "calls": [
+    {
+      "tool": "create_run",
+      "arguments": {
+        "request": {
+          "study": "datapoint",
+          "policy": "semantic",
+          "prompt": "A red canoe crosses a misty lake at dawn. The camera follows low over the water as a heron lifts off."
+        }
+      },
+      "status": "completed",
+      "result": {
+        "study": "datapoint",
+        "run_id": "2184519c457f400a99a5a673f66d9e51",
+        "created_at": "2026-12-13T18:07:55.951916+00:00",
+        "reveal_status": "no_recorded_outcome",
+        "fixed": {
+          "status": "reference",
+          "selected_generator": "seedance-2.5",
+          "decision_rule": "Highest training group-macro utility."
+        },
+        "experimental": {
+          "status": "experimental",
+          "selected_generator": "seedance-2.5",
+          "decision_rule": "Highest mean predicted vote share across 13 opponents."
+        },
+        "ranking": [
+          "seedance-2.5",
+          "gemini-omni-1.1-flash",
+          "wan-3.0",
+          "flux-3-video",
+          "minimax-h3-max",
+          "kling-3.0-pro",
+          "pixverse-v6",
+          "ray-3.2",
+          "happyhorse-1.1",
+          "grok-imagine-1.5",
+          "ltx-2.5-pro",
+          "veo-3.1",
+          "vidu-q3-pro",
+          "pika-2.5"
+        ],
+        "mean_predicted_vote_shares": {
+          "flux-3-video": 0.5520977201985493,
+          "gemini-omni-1.1-flash": 0.5675654193326657,
+          "grok-imagine-1.5": 0.48375752377481596,
+          "happyhorse-1.1": 0.49006758094173936,
+          "kling-3.0-pro": 0.5076380372632514,
+          "ltx-2.5-pro": 0.47350186232250674,
+          "minimax-h3-max": 0.5385185467065716,
+          "pika-2.5": 0.37405275398144566,
+          "pixverse-v6": 0.5018924480405733,
+          "ray-3.2": 0.493855251555396,
+          "seedance-2.5": 0.5691772855829412,
+          "veo-3.1": 0.4531829165446206,
+          "vidu-q3-pro": 0.4317346074081134,
+          "wan-3.0": 0.5629580463468098
+        },
+        "limitations": "These experimental policies did not improve validation selection. Seedance 2.5 was selected on training data. Vote forecasts are relative preferences among these 14 benchmark versions. No video was generated or visually evaluated.",
+        "provenance": {
+          "research_commit": "ab69bcda2cbf00e7a3cf043f0e02a549d97b226a",
+          "dataset": "datapointai/text-to-video-human-preferences-326k",
+          "revision": "49295b5d625c04480c92c33a2b4c502bf571110b",
+          "split_sha256": "a1b3fd6598a88f9c716a43a2d0f8dc52ced3e47b9455185d680e90185bf3d170",
+          "registry_version": "117e367b39da972f1b8adafd216c8ef8ab40cbe414e284dee1cb5443038aeb17",
+          "baseline_sha256": "97362d0709bd208f9f2e99eb0ebb62de8955d53ab9c2c08d305c7fc1a080d5c9",
+          "models_sha256": "3965b6ccc0e9a1276a37c09fe5c3287c038e36395bd5708ebc75599727e637f6",
+          "encoder": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+          "encoder_manifest_sha256": "e67819e3ea099b5b3b3afbe788e6d8d6828dad09a255d49b0cc0bb81f4e59802"
+        }
+      }
+    },
+    {
+      "tool": "get_run",
+      "arguments": {
+        "run_id": "2184519c457f400a99a5a673f66d9e51"
+      },
+      "status": "completed",
+      "result": {
+        "study": "datapoint",
+        "run_id": "2184519c457f400a99a5a673f66d9e51",
+        "created_at": "2026-12-13T18:07:55.951916+00:00",
+        "reveal_status": "no_recorded_outcome",
+        "fixed": {
+          "status": "reference",
+          "selected_generator": "seedance-2.5",
+          "decision_rule": "Highest training group-macro utility."
+        },
+        "experimental": {
+          "status": "experimental",
+          "selected_generator": "seedance-2.5",
+          "decision_rule": "Highest mean predicted vote share across 13 opponents."
+        },
+        "ranking": [
+          "seedance-2.5",
+          "gemini-omni-1.1-flash",
+          "wan-3.0",
+          "flux-3-video",
+          "minimax-h3-max",
+          "kling-3.0-pro",
+          "pixverse-v6",
+          "ray-3.2",
+          "happyhorse-1.1",
+          "grok-imagine-1.5",
+          "ltx-2.5-pro",
+          "veo-3.1",
+          "vidu-q3-pro",
+          "pika-2.5"
+        ],
+        "mean_predicted_vote_shares": {
+          "flux-3-video": 0.5520977201985493,
+          "gemini-omni-1.1-flash": 0.5675654193326657,
+          "grok-imagine-1.5": 0.48375752377481596,
+          "happyhorse-1.1": 0.49006758094173936,
+          "kling-3.0-pro": 0.5076380372632514,
+          "ltx-2.5-pro": 0.47350186232250674,
+          "minimax-h3-max": 0.5385185467065716,
+          "pika-2.5": 0.37405275398144566,
+          "pixverse-v6": 0.5018924480405733,
+          "ray-3.2": 0.493855251555396,
+          "seedance-2.5": 0.5691772855829412,
+          "veo-3.1": 0.4531829165446206,
+          "vidu-q3-pro": 0.4317346074081134,
+          "wan-3.0": 0.5629580463468098
+        },
+        "limitations": "These experimental policies did not improve validation selection. Seedance 2.5 was selected on training data. Vote forecasts are relative preferences among these 14 benchmark versions. No video was generated or visually evaluated.",
+        "provenance": {
+          "research_commit": "ab69bcda2cbf00e7a3cf043f0e02a549d97b226a",
+          "dataset": "datapointai/text-to-video-human-preferences-326k",
+          "revision": "49295b5d625c04480c92c33a2b4c502bf571110b",
+          "split_sha256": "a1b3fd6598a88f9c716a43a2d0f8dc52ced3e47b9455185d680e90185bf3d170",
+          "registry_version": "117e367b39da972f1b8adafd216c8ef8ab40cbe414e284dee1cb5443038aeb17",
+          "baseline_sha256": "97362d0709bd208f9f2e99eb0ebb62de8955d53ab9c2c08d305c7fc1a080d5c9",
+          "models_sha256": "3965b6ccc0e9a1276a37c09fe5c3287c038e36395bd5708ebc75599727e637f6",
+          "encoder": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+          "encoder_manifest_sha256": "e67819e3ea099b5b3b3afbe788e6d8d6828dad09a255d49b0cc0bb81f4e59802"
+        }
+      }
+    }
+  ]
+}

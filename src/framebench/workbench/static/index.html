@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FrameBench · Offline workbench</title>
+    <link rel="stylesheet" href="/app.css">
+    <script defer src="/contemporary.js"></script>
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div
+        class="mast"><div class="brand"><span class="frames" aria-hidden="true"></span>FrameBench</div>
+        <label class="study-switch"><span>Study</span>
+          <select id="study-picker" aria-label="Research study">
+            <option value="historical">Historical routing v1</option>
+            <option value="datapoint">Datapoint · Contemporary</option>
+            <option value="rapidata">Rapidata · Results only</option>
+          </select>
+        </label>
+        <span class="connection"><i></i> Local workbench</span></div>
+      <nav
+        aria-label="Workbench modes"><button data-page="replay" aria-current="page">Benchmark replay</button><button data-page="new">New prompt</button><button data-page="study">Study results</button><button data-page="history">Run history</button></nav>
+    </header>
+    <main>
+      <div class="heading">
+        <div class="scope" id="scope">Routing v1 · Development</div>
+        <h1 id="title">Benchmark replay</h1>
+        <p
+          id="subtitle">Compare the frozen policies on a validation prompt, then reveal its recorded judgments.</p>
+      </div>
+      <p role="alert" id="error" hidden></p>
+      <div id="workspace" aria-busy="true">Loading local cases…</div>
+    </main>
+    <footer>FrameBench <span>Offline research workbench</span></footer>
+  </body>
+</html>

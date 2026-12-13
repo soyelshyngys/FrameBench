@@ -1,0 +1,1 @@
+{"lexical_candidates": 0, "normalized_overlap": 0, "normalized_texts": 1624, "partition_counts": {"dev": 405, "train": 1220}, "prompt_sha256": "b14daff832227b3dfe573f36019dd2966877e34deb88aa298d3a9c4cbeb78ed8", "revision": "3af5508e2f71890d357b750bfa5fff8253aff223", "rows": 1625, "sources": {"tahard": 61, "vbench": 755, "vbench2": 809}, "upstream_groups": 260}

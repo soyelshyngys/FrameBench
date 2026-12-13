@@ -1,0 +1,18 @@
+{
+  "browser_interoperability": true,
+  "decision_immutable_and_reveal_idempotent": true,
+  "isolated_history": true,
+  "missing_clips_incomplete_slate_and_free_text": true,
+  "outbound_server_connections_blocked": true,
+  "python": "3.12.14",
+  "rejected_requests": 12,
+  "sdk": "2.3.0",
+  "tools": [
+    "create_run",
+    "get_run",
+    "list_benchmark_cases",
+    "reveal_benchmark_outcome"
+  ],
+  "transport": "stdio",
+  "verified_cached_clips": 2
+}

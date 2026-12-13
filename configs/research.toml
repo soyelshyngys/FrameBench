@@ -1,0 +1,15 @@
+# Use this seed for the future grouped split, model initialization and resampling.
+# Record it alongside each run's lock hash and split manifest.
+seed = 1729
+
+[dataset]
+repository = "KlingTeam/VideoGen-RewardBench"
+revision = "89761f427d55c9b84ec1d0899e250ae85678ceae"
+filename = "videogen-rewardbench.csv"
+sha256 = "5a5777a4c6880f52470787c4d5a9abad7f7d85c29a2a2d24333599246fc78b12"
+
+[grouping]
+version = 1
+jaccard = 0.72
+sequence = 0.82
+candidate_floor = 0.25

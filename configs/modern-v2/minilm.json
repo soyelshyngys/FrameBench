@@ -1,0 +1,41 @@
+{
+  "files": {
+    "1_Pooling/config.json": {
+      "bytes": 190,
+      "git_blob": "d1514c3162bbe87b343f565fadc62e6c06f04f03"
+    },
+    "config.json": {
+      "bytes": 612,
+      "git_blob": "72b987fd805cfa2b58c4c8c952b274a11bfd5a00"
+    },
+    "model.safetensors": {
+      "bytes": 90868376,
+      "sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db"
+    },
+    "modules.json": {
+      "bytes": 349,
+      "git_blob": "952a9b81c0bfd99800fabf352f69c7ccd46c5e43"
+    },
+    "sentence_bert_config.json": {
+      "bytes": 53,
+      "git_blob": "59d594003bf59880a884c574bf88ef7555bb0202"
+    },
+    "special_tokens_map.json": {
+      "bytes": 112,
+      "git_blob": "e7b0375001f109a6b8873d756ad4f7bbb15fbaa5"
+    },
+    "tokenizer.json": {
+      "bytes": 466247,
+      "git_blob": "cb202bfe2e3c98645018a6d12f182a434c9d3e02"
+    },
+    "tokenizer_config.json": {
+      "bytes": 350,
+      "git_blob": "c79f2b6a0cea6f4b564fed1938984bace9d30ff0"
+    }
+  },
+  "inventory_bytes": 10809,
+  "inventory_sha256": "0dd0c3979c05b26d3d84929bef596d4ec9bc2d533777d44dfc11ef6aa822cbee",
+  "license": "apache-2.0",
+  "repo": "sentence-transformers/all-MiniLM-L6-v2",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+}

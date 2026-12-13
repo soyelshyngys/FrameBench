@@ -1,0 +1,40 @@
+{
+  "artifacts": {
+    "group_edges.json": "221765b1d9736c191028bae25bf51675ea4c3448b50cccebbd7c21cb726c5e08",
+    "inventory/audit.json": "8dd274c79bb55544e237e01cce478489166adf4d3388cb8af39c9bc6d0057d1a",
+    "inventory/figures/comparisons_per_prompt.pdf": "11f1b139de088d0836e0eece45749992f984648d5766a4c4d76b7c52bfa5d32e",
+    "inventory/figures/dimension_agreement.pdf": "dfe9f8d2ffc62ba497f7d33e108520d018953792bda1db2b560652b705995e7c",
+    "inventory/figures/model_pair_coverage.pdf": "b8cee3aab2a4b1ad697f0a0d1844876a0cb9b838f3c5d6bae05da12eda2db81b",
+    "inventory/figures/model_representation.pdf": "2aff6b79df43ac1444623ce4f48f943c2c17b86318b0c6c57f5b5dd97a826cf6",
+    "inventory/figures/pairwise_preference.pdf": "a8d7c7c443d1f46f25a0c831632d08d6d9e6d0b64e107ac615971d64435a50c0",
+    "inventory/figures/partition_coverage.pdf": "f664ffcf799fb31f09d988bc84095ea3ebc44e1f6f8611c3673a26925d145d46",
+    "inventory/figures/preference_distributions.pdf": "0af6aea72c6b29c807ec267c81ebdbb3b52d2713bd15f2e01c93b288c08d2fac",
+    "inventory/figures/prompt_groups.pdf": "cb431a916f2cf36d3e1f3e498f258344e041da1f42081728bb7b0ab43657a479",
+    "inventory/figures/tie_rates.pdf": "4c322ce77e2bf7559d1e1ffcd685621815bc5a5ea181ba0c125da041f8793815",
+    "inventory/prompt_inventory.json": "d578bcf536cb207b2b00a1d17424d392db527423a0eac26aa15b3493afc012c7",
+    "lineage/clips.json": "44671d5aa72fddb50ec3ab05e503a4cf27a71188af9f05eedbc8750f9e0233cb",
+    "lineage/consensus.jsonl": "59ba0ff558a045fd6d79f4c9480c79436e7384cd07e9ab2fa6a34b385e419797",
+    "lineage/prompts.json": "5715852715c3efff6ee61435e3774169781ab2b2c5540ff55ec9572613439947",
+    "lineage/rows.jsonl": "291a2df9b33a98fb9716db0f694f3cdb3cfaf113a83043b8dc134635eded70db",
+    "provenance.json": "87a5c06bf97c4d10228526a764c7c1bdfc6a57bc4cc80269b13f310e970846f2",
+    "split.json": "a4bc4ccfa813d355646da13f421f530bef12ada1021a4f897bd2a42ce51efda2"
+  },
+  "base_commit": "717a5dc82b319d0f201c33e2f892121b4633ca2d",
+  "clock": "perf_counter wall seconds including subprocess startup",
+  "command": "python scripts/dataset.py run --figures --output OUT --frozen MANIFEST",
+  "execution_mode": "offline metadata audit",
+  "machine": "arm64",
+  "python": "3.12.14",
+  "runs": [
+    {
+      "PYTHONHASHSEED": 37,
+      "seconds": 2.26
+    },
+    {
+      "PYTHONHASHSEED": 128,
+      "seconds": 2.221
+    }
+  ],
+  "system": "Darwin",
+  "working_tree_modified": true
+}

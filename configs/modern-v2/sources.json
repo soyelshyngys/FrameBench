@@ -1,0 +1,66 @@
+{
+  "datapoint": {
+    "repo": "datapointai/text-to-video-human-preferences-326k",
+    "revision": "49295b5d625c04480c92c33a2b4c502bf571110b",
+    "license": "cc-by-4.0",
+    "gate": "manual",
+    "inventory_bytes": 11166,
+    "inventory_sha256": "58ed86f2a9ad5dcd168cb6c574a03f1f236be6360035771c02d4531600f73b76",
+    "metadata": {
+      "README.md": {
+        "bytes": 15256,
+        "git_blob": "e06374b9088d09d8671df0943aa762523798513a"
+      },
+      "data/models/models.parquet": {
+        "bytes": 1591,
+        "sha256": "cebfb638da6ccaa4e9ed21371378d9879b290ada7ea996b5b1ae0dc5efb8c167"
+      },
+      "data/pairs/test.parquet": {
+        "bytes": 61388,
+        "sha256": "427d98e80d0a32ebad5523d73655d5d886007efcbcfde1178ae159ed0bfb23f0"
+      },
+      "data/pairs/train.parquet": {
+        "bytes": 427015,
+        "sha256": "821a6bb04a682c93d05057f73a9c693505fc2b026339f19ae92277523c003220"
+      },
+      "data/prompts/test.parquet": {
+        "bytes": 9791,
+        "sha256": "fcb6d78a142655c2195cd5bc86bbf7470bd4e5116aeca7c9ac8b8c8e4a0a158f"
+      },
+      "data/prompts/train.parquet": {
+        "bytes": 48419,
+        "sha256": "0eddc436fa241fcc2a6f3a3851e7c284c535eb58e82c42a8e6ccd56160938018"
+      },
+      "data/responses/test.parquet": {
+        "bytes": 576715,
+        "sha256": "ffea6a160acd621ad8f86820f3b4b9acc6dec42bf1116fec674334f63615b73d"
+      },
+      "data/responses/train.parquet": {
+        "bytes": 4107578,
+        "sha256": "94f4f1d5fd6d83276874d0fe3388ff2c5a33aa50aa710ab26422b6e9ee3511b6"
+      }
+    }
+  },
+  "rapidata": {
+    "repo": "Rapidata/text-to-video-human-preferences-823k",
+    "revision": "0bead99bda127232c0d1b07247cd17d878fce442",
+    "license": "apache-2.0",
+    "gate": false,
+    "inventory_bytes": 2665,
+    "inventory_sha256": "4c66fb4f0aa47f71ea46fc4e6d52b9af691b678c4835dbe36557bdbd9dfd2ee2",
+    "metadata": {
+      "README.md": {
+        "bytes": 8058,
+        "git_blob": "c33c624ad5068262053bb2a3e2600b705682134c"
+      },
+      "data/models/train.parquet": {
+        "bytes": 7245,
+        "sha256": "4564df7ada23e1da9d412442309b31a121f56c1e8fead5a9ac4104c1d556a847"
+      },
+      "data/pairs/train.parquet": {
+        "bytes": 610681,
+        "sha256": "37d0466a26a034632c50eec2342d6b873f94ac88c713b56cde33b2c6a106763d"
+      }
+    }
+  }
+}

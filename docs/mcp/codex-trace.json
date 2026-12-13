@@ -1,0 +1,167 @@
+{
+  "client": "codex-cli 0.176.0-alpha.10",
+  "session": "fresh ephemeral, ChatGPT login, existing model configuration",
+  "calls": [
+    {
+      "tool": "list_benchmark_cases",
+      "arguments": {
+        "search": "Western cuisine",
+        "complete_only": true
+      },
+      "result_excerpt": {
+        "partition": "validation",
+        "total_matches": 1,
+        "next_offset": null,
+        "cases": [
+          {
+            "case_id": "prompt_59d637eafecbbf10c8153585",
+            "prompt": "Close up shot of a table in the restaurant are filled with Western cuisine.",
+            "generators": [
+              "CogVideoX",
+              "easyanimatev4",
+              "gen3",
+              "kling",
+              "kling1.5",
+              "luma",
+              "luma1.6",
+              "minimax",
+              "opensora1.2",
+              "qingying",
+              "tongyi",
+              "vidu"
+            ],
+            "complete_slate": true,
+            "selected_clips_cached": true
+          }
+        ]
+      }
+    },
+    {
+      "tool": "create_run",
+      "arguments": {
+        "request": {
+          "case_id": "prompt_59d637eafecbbf10c8153585"
+        }
+      },
+      "result_excerpt": {
+        "case_id": "prompt_59d637eafecbbf10c8153585",
+        "run_id": "c3e08bcddb72422ca6cb23b4cd89823c",
+        "reveal_status": "sealed",
+        "fixed": {
+          "status": "reference",
+          "selected_generator": "kling1.5",
+          "decision_rule": "Select kling1.5, the training-slate utility maximizer, when available."
+        },
+        "lexical": {
+          "status": "experimental",
+          "selected_generator": "minimax",
+          "decision_rule": "Select the highest frozen lexical score. Generator ID breaks ties. Zero retained features use fitted intercepts."
+        },
+        "decisive_prediction": {
+          "generator_a": "minimax",
+          "generator_b": "kling1.5",
+          "p_a_preferred_given_decisive": 0.5345602732015147
+        }
+      }
+    },
+    {
+      "tool": "get_run",
+      "arguments": {
+        "run_id": "c3e08bcddb72422ca6cb23b4cd89823c"
+      },
+      "result_excerpt": {
+        "case_id": "prompt_59d637eafecbbf10c8153585",
+        "run_id": "c3e08bcddb72422ca6cb23b4cd89823c",
+        "reveal_status": "sealed",
+        "fixed": {
+          "status": "reference",
+          "selected_generator": "kling1.5",
+          "decision_rule": "Select kling1.5, the training-slate utility maximizer, when available."
+        },
+        "lexical": {
+          "status": "experimental",
+          "selected_generator": "minimax",
+          "decision_rule": "Select the highest frozen lexical score. Generator ID breaks ties. Zero retained features use fitted intercepts."
+        },
+        "decisive_prediction": {
+          "generator_a": "minimax",
+          "generator_b": "kling1.5",
+          "p_a_preferred_given_decisive": 0.5345602732015147
+        },
+        "selected_clips": [
+          {
+            "clip_id": "clip_dac64255860a6287011d5657",
+            "generator": "kling1.5",
+            "selected_by": [
+              "fixed"
+            ],
+            "local_availability": "verified",
+            "mime_type": "video/mp4",
+            "byte_size": 13784404,
+            "sha256": "f0e8413b0353905164eab13c1a150750337522c36b3f35a4c5315d15050f58dd",
+            "archive_member": "videos/kling1.5/kling1.5_00136.mp4",
+            "local_review_url": "http://127.0.0.1:8765/media/clip_dac64255860a6287011d5657?run=c3e08bcddb72422ca6cb23b4cd89823c"
+          },
+          {
+            "clip_id": "clip_b5a45e155e11731437b4f88e",
+            "generator": "minimax",
+            "selected_by": [
+              "lexical"
+            ],
+            "local_availability": "verified",
+            "mime_type": "video/mp4",
+            "byte_size": 1147929,
+            "sha256": "ba9fc4a0988fb5ac780b52cb451378121ff3e5300d005b88d60597b8c05a020f",
+            "archive_member": "videos/minimax/minimax_00136.mp4",
+            "local_review_url": "http://127.0.0.1:8765/media/clip_b5a45e155e11731437b4f88e?run=c3e08bcddb72422ca6cb23b4cd89823c"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "reveal_benchmark_outcome",
+      "arguments": {
+        "run_id": "c3e08bcddb72422ca6cb23b4cd89823c"
+      },
+      "result_excerpt": {
+        "case_id": "prompt_59d637eafecbbf10c8153585",
+        "run_id": "c3e08bcddb72422ca6cb23b4cd89823c",
+        "reveal_status": "revealed",
+        "fixed": {
+          "status": "reference",
+          "selected_generator": "kling1.5",
+          "decision_rule": "Select kling1.5, the training-slate utility maximizer, when available."
+        },
+        "lexical": {
+          "status": "experimental",
+          "selected_generator": "minimax",
+          "decision_rule": "Select the highest frozen lexical score. Generator ID breaks ties. Zero retained features use fitted intercepts."
+        },
+        "decisive_prediction": {
+          "generator_a": "minimax",
+          "generator_b": "kling1.5",
+          "p_a_preferred_given_decisive": 0.5345602732015147
+        },
+        "outcome": {
+          "source": "historical_human_annotations",
+          "state": "complete",
+          "scores_against_complete_slate": true,
+          "opponents_per_generator": 11,
+          "usable_edges_on_complete_slate": 66,
+          "win_tie_loss_credit": {
+            "win": 1.0,
+            "tie": 0.5,
+            "loss": 0.0
+          },
+          "fixed_generator": "kling1.5",
+          "lexical_generator": "minimax",
+          "fixed_mean_preference_credit": 1.0,
+          "lexical_mean_preference_credit": 0.9090909090909091,
+          "lexical_minus_fixed": -0.09090909090909094,
+          "result_artifact": "reports/evidence/phase3a/results.json",
+          "result_sha256": "27df96fffedeb38286d2ad788cd721af121a70c9f790bbfd6372b731c0ce461b"
+        }
+      }
+    }
+  ]
+}

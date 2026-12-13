@@ -1,0 +1,19 @@
+protocol = "phase3a-v1"
+dataset_revision = "89761f427d55c9b84ec1d0899e250ae85678ceae"
+dataset_sha256 = "5a5777a4c6880f52470787c4d5a9abad7f7d85c29a2a2d24333599246fc78b12"
+split_sha256 = "6f799a36d05f6f5708a0c9f026aefd4916be2c56204a7f8c07229dc7fcaf299d"
+primary_fit_weighting = "prompt"
+sensitivity_fit_weighting = "group"
+evaluation_weights = ["prompt", "group", "row"]
+beta_pseudocount = 1.0
+dirichlet_pseudocount = 1.0
+bt_l2 = 1.0
+bt_gradient_tolerance = 1e-8
+bt_max_iterations = 100
+bootstrap_seed = 1729
+bootstrap_replicates = 5000
+reliability_bins = 10
+
+[export_sha256]
+train = "3dd447a424d04178b33fd1a873faaf176e29d9c9627ea20462b950582955a5b7"
+validation = "23f9d2a0df23177463816ae4f914de109af46179a719ebb16cbb60a0ef0d1f5f"

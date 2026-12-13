@@ -1,0 +1,111 @@
+{
+  "additional_spend_usd": 0,
+  "chrome": {
+    "browser": "Chrome/158.0.8127.37",
+    "caseCount": 45,
+    "external": [],
+    "history": true,
+    "metadataReveal": true,
+    "rankings": 14,
+    "semantic": true,
+    "studyViews": 3
+  },
+  "codex_demo": "d6da3ca8736153264184f9c6aab2746d247d2c28aa9f71c27cd23eb5c986810c",
+  "contemporary_reserved_scoring": false,
+  "core_tests": 123,
+  "format_files": 137,
+  "historical_replay": {
+    "all_test_switches_inspected": 13,
+    "illustrative_cases": {
+      "gain": {
+        "case_id": "prompt_352712499929ababf25ee9b5",
+        "lexical_minus_fixed": 0.7727272727272727
+      },
+      "loss": {
+        "case_id": "prompt_59d637eafecbbf10c8153585",
+        "lexical_minus_fixed": -0.09090909090909094
+      },
+      "same": {
+        "case_id": "prompt_0a8d5558fe8ff487d20b12b5",
+        "lexical_minus_fixed": 0.0
+      }
+    },
+    "matched_archived_switch_probabilities": 8,
+    "matched_validation_slates": 47,
+    "new_prompt_state": "no_recorded_outcome",
+    "restored_after_restart": 3,
+    "score_atol": 1e-12
+  },
+  "integration_commit": "34a8525e896ba725cdc946eaa45535df22d948a7",
+  "lint": "passed",
+  "mcp_stdio": {
+    "browser_interoperability": true,
+    "decision_immutable_and_reveal_idempotent": true,
+    "isolated_history": true,
+    "missing_clips_incomplete_slate_and_free_text": true,
+    "outbound_server_connections_blocked": true,
+    "python": "3.12.14",
+    "rejected_requests": 12,
+    "sdk": "2.3.0",
+    "tools": [
+      "create_run",
+      "get_run",
+      "list_benchmark_cases",
+      "reveal_benchmark_outcome"
+    ],
+    "transport": "stdio",
+    "verified_cached_clips": 2
+  },
+  "mcp_tests": 5,
+  "phase6f_parity": {
+    "event": "contemporary_parity",
+    "historical_fingerprints": 63,
+    "matched_switch_reveals": 3,
+    "max_abs_error": 1.1102230246251565e-16,
+    "modern_fingerprints": 87,
+    "original_history_used": false,
+    "phase6f": "ab69bcda2cbf00e7a3cf043f0e02a549d97b226a",
+    "probabilities": 16380,
+    "validation_cases": 45
+  },
+  "playback": {
+    "browser": "Chrome/158.0.8127.37",
+    "cases": 6,
+    "decoded": 10,
+    "restart": true
+  },
+  "preservation": {
+    "intentional_changes": [
+      "docs/mcp.md",
+      "docs/workbench.md",
+      "scripts/workbench.py",
+      "src/framebench/workbench/http.py",
+      "src/framebench/workbench/mcp_adapter.py",
+      "src/framebench/workbench/service.py",
+      "src/framebench/workbench/static/app.css",
+      "src/framebench/workbench/static/app.js",
+      "src/framebench/workbench/static/index.html"
+    ],
+    "original_sqlite_decisions": 5,
+    "paths": 187,
+    "sqlite_bytes_unchanged": true,
+    "unchanged": 178
+  },
+  "screenshots": {
+    "mobile.png": "bb8003ee1c60bc22c55bf7c1fac24e77c986b44c0ce905f090a6abe6d833b105",
+    "recommendation.png": "b6b1fd4e39a7dc2dfdf8e0e100c033541acc500e67fe1831a0a324048cea71bf",
+    "study.png": "6b6eec887281862193d5c12d9ff25beff05d775a9f11d6ed8d469e37a18257b3"
+  },
+  "video_decoded_frames": {
+    "clip_1aaf57a634772294cf7e90d2": 101,
+    "clip_51ca59175f3e64e0520b5923": 110,
+    "clip_8e1f91de6b757ba475e6d557": 111,
+    "clip_b5a45e155e11731437b4f88e": 101,
+    "clip_b6f5008c14ecc3a2d877cf4e": 101,
+    "clip_bb26963ad8c1237576651bf4": 111,
+    "clip_da22b32b86697cb6db00fcd6": 101,
+    "clip_dac64255860a6287011d5657": 111,
+    "clip_de522665ddf5d67e1c2a11a4": 24,
+    "clip_f124befbe8a9497f5b14e5be": 110
+  }
+}
