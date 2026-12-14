@@ -1,12 +1,14 @@
 # FrameBench
 
-[Watch the walkthrough](portfolio/media/framebench-0.3.mp4) · [Transcript](portfolio/media/transcript.md) · [Research report](portfolio/site/report.md)
+**[Explore FrameBench](https://soyelshyngys.github.io/FrameBench/)** · [Try a historical prompt](https://soyelshyngys.github.io/FrameBench/#playground) · [Watch the walkthrough](portfolio/media/framebench-0.3.mp4) · [Transcript](portfolio/media/transcript.md) · [Research report](portfolio/site/report.md)
 
-**An open-source experimental ML framework for human preference learning and video-generation model routing.**
+**FrameBench is an open-source framework for learning from human preferences and testing how to choose a video generator.**
 
-Can a model predict which generator people will prefer before anyone renders a clip? FrameBench compares text-conditioned rankings with strong fixed policies, records the decision, then reveals benchmark judgments. Python, the CLI, the local web workbench and MCP share one inference and replay implementation.
+Can reading a creative brief help pick a video generator people prefer? FrameBench compares text-based rankings with a strong fixed choice. MiniLM improved the forecast of individual votes slightly over Bradley–Terry on Datapoint AI validation. It did not improve generator selection over the fixed choice.
 
-[Phase 7A technical report](portfolio/site/report.md) · [Technical case study](docs/case_study.md) · [Released architecture](https://github.com/soyelshyngys/FrameBench/blob/v0.2.0/docs/architecture.md) · [Run the workbench](https://github.com/soyelshyngys/FrameBench#quickstart)
+We audited **1,148,689 human votes** across two separate contemporary datasets (823,169 Rapidata and 325,520 Datapoint AI), plus **25,234 historical comparisons** from VideoGen-RewardBench. The evaluation cohorts cover 10, 14 and 12 generator versions respectively. Each study uses its own prompts, criteria and opponents. Votes on the same clips do not count as new prompts or independent generations.
+
+[Interactive benchmarks](https://soyelshyngys.github.io/FrameBench/#benchmarks) · [Phase 7A report](portfolio/site/report.md) · [Technical case study](docs/case_study.md) · [Architecture](docs/architecture.md) · [Quickstart](#quickstart)
 
 ![FrameBench overview with a recorded forecast for an original canoe scene](portfolio/media/overview.jpg)
 
@@ -20,7 +22,9 @@ Phase 7A investigated why a much higher hindsight score did not translate into u
 
 ## Inspect the evidence
 
-The static research preview separates historical, Rapidata and Datapoint results. Filter the generator rankings, inspect how training and validation differ, or follow the split-panel experiment. The canoe example replays a public MiniLM forecast on an original prompt. In the Playground, the released historical word model runs entirely in the browser. Rank the Chinese cuisine and Western cuisine examples, then reveal their judgments. One switch helped and the other hurt. A custom prompt has no recorded result. The static demo has no server history. The separate local Python workbench supports genuine historical inference and metadata-only replay. The public distribution excludes contemporary weights, gated annotations and original footage.
+The [interactive site](https://soyelshyngys.github.io/FrameBench/) separates historical, Rapidata and Datapoint results. Filter the generator rankings, inspect how training and validation differ, or follow the split-panel experiment. The canoe example replays a public MiniLM forecast on an original prompt. In the Playground, the released historical word model runs entirely in the browser. Rank the Chinese cuisine and Western cuisine examples, then reveal their judgments. One switch helped and the other hurt. A custom prompt has no recorded result. The static site keeps decisions in the browser tab.
+
+The separate Python workbench uses NumPy and SciPy for scoring. Its command line, loopback HTTP service and four Model Context Protocol (MCP) tools share a decision history in SQLite. Each run saves its ranking before a separate operation can reveal a historical judgment. The public distribution excludes contemporary weights, gated annotations and original footage.
 
 From the repository root, serve only the site folder and open [localhost](http://127.0.0.1:8877/).
 
@@ -30,7 +34,7 @@ python3 -m http.server 8877 --bind 127.0.0.1 --directory portfolio/site
 
 Run the browser model tests with `node --test portfolio/historical.test.mjs` using Node 24. The static site needs no build step. Its [mobile view](portfolio/media/mobile.jpg) and [sources](portfolio/site/sources.txt) are included. The v0.3.0 website accompanies the unchanged v0.2.0 Python runtime.
 
-The software uses Apache-2.0. Benchmark data has [separate terms and attribution](portfolio/site/sources.txt).
+See the [site data credits](portfolio/site/sources.txt) and [verification scope](docs/distribution.md#interactive-site-and-release-verification).
 
 ## What you can run
 

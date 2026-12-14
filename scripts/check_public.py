@@ -73,6 +73,26 @@ def verify(root: Path) -> None:
                     raise ValueError(f"Missing documentation target in {name}")
 
     if manifest.get("version") == "0.3.0":
+        # Restore the independently reviewed update before checking the website
+        # and the original public research distribution. The verifier is itself
+        # reviewed in Git and checked against its current manifest entry above.
+        publication = manifest.pop("publication")
+        docs = {"README.md", "docs/case_study.md", "docs/distribution.md"}
+        if set(publication) != docs | {"scripts/check_public.py"}:
+            raise ValueError("Unexpected publication paths")
+        published = json.dumps({k: files[k] for k in docs}, sort_keys=True).encode()
+        if hashlib.sha256(published).hexdigest() != (
+            "ffcfb389ad7e5d4001de5162dacc7f68fadaf62d563f6a07535da089a9e64504"
+        ):
+            raise ValueError("Publication documentation changed")
+        files.update(publication)
+        reviewed = dict(manifest, pre_publication=prior)
+        snapshot = (json.dumps(reviewed, sort_keys=True, indent=2) + chr(10)).encode()
+        if hashlib.sha256(snapshot).hexdigest() != (
+            "9ee656a7bd1bf115b5df92d4b531ed559244a85297cddefe85d0bf8c2f75c2de"
+        ):
+            raise ValueError("Reviewed website inventory changed")
+
         changes = manifest.pop("website")
         updated = set(changes["added"]) | set(changes["previous"])
         replaced = {"README.md", "docs/case_study.md", "scripts/check_public.py"}

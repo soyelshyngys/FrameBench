@@ -23,8 +23,8 @@
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     },
     "README.md": {
-      "bytes": 8411,
-      "sha256": "60da1d5e4a99d65b51002a09aec8016c2b8f6be5fbe6ef07712d0d0dd8b18cee"
+      "bytes": 9203,
+      "sha256": "0db88640ca35d9ac1cf0719bfd36df077accd439f50c3e8a087485b90ddfe4e2"
     },
     "THIRD_PARTY.md": {
       "bytes": 6960,
@@ -63,8 +63,8 @@
       "sha256": "fa72db8448f2bad4a0c56ce01c149393647e96b052adff5cbb516bbd30253502"
     },
     "docs/case_study.md": {
-      "bytes": 7689,
-      "sha256": "9705f90f162a4a655276b56b1143575517124e4386d0ee4c365f03c05479e1c8"
+      "bytes": 7934,
+      "sha256": "db13b7924e7e042626d8eaef7ae03a09c1b1c8e4bf293afc00de6faad44c1f83"
     },
     "docs/data_card.md": {
       "bytes": 4847,
@@ -91,8 +91,8 @@
       "sha256": "f004af694f9477b68cc3055eb9bc188c0796de95ad8ff705d6317f02c9586e01"
     },
     "docs/distribution.md": {
-      "bytes": 9353,
-      "sha256": "dd5cd2c5cc9981aadc8b8565dd800823ab77ef4be6ae414450da6891597fd57e"
+      "bytes": 11313,
+      "sha256": "37ce4efd4da1a191d0fb6c32d81a5286461b6d896f1def6a6c8bb4d0ac2d5b02"
     },
     "docs/mcp.md": {
       "bytes": 8505,
@@ -599,8 +599,8 @@
       "sha256": "8f9a306201fce346903f512efdc06dead17964608963cb5c09f3ae6db80c8b4e"
     },
     "scripts/check_public.py": {
-      "bytes": 4863,
-      "sha256": "665cede460b3c11fef1e140925ba816910a74072f6a41544406799c7b9cd82e8"
+      "bytes": 6040,
+      "sha256": "cb6ddd13d996465772d831dc954128366d45853341be22c10ef554eeda88867d"
     },
     "scripts/check_reproducibility.py": {
       "bytes": 2583,
@@ -985,6 +985,24 @@
     "scripts/datapoint_challengers.py": {
       "bytes": 9639,
       "sha256": "1cf4fea79a049757242149b0424a91f5d404700bafbbb106b8f71fef1e7aa637"
+    }
+  },
+  "publication": {
+    "README.md": {
+      "bytes": 8411,
+      "sha256": "60da1d5e4a99d65b51002a09aec8016c2b8f6be5fbe6ef07712d0d0dd8b18cee"
+    },
+    "docs/case_study.md": {
+      "bytes": 7689,
+      "sha256": "9705f90f162a4a655276b56b1143575517124e4386d0ee4c365f03c05479e1c8"
+    },
+    "docs/distribution.md": {
+      "bytes": 9353,
+      "sha256": "dd5cd2c5cc9981aadc8b8565dd800823ab77ef4be6ae414450da6891597fd57e"
+    },
+    "scripts/check_public.py": {
+      "bytes": 4863,
+      "sha256": "665cede460b3c11fef1e140925ba816910a74072f6a41544406799c7b9cd82e8"
     }
   },
   "transformed_sources": {

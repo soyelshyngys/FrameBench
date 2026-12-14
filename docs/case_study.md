@@ -1,5 +1,7 @@
 # Can a better preference forecast choose a better generator?
 
+[Explore the live study](https://soyelshyngys.github.io/FrameBench/#research) · [Compare strategies](https://soyelshyngys.github.io/FrameBench/#benchmarks) · [Run a historical prediction](https://soyelshyngys.github.io/FrameBench/#playground)
+
 For a given request, a ranking system only gets credit for the generator it picks. A probability model can improve on dozens of lower-ranked matchups without once changing that choice. FrameBench measured both quantities and exposed the gap through an offline workbench.
 
 ## Experiment design
@@ -35,7 +37,6 @@ A second diagnostic asked what happens when selection and scoring reuse human ju
 This still gives the selector access to judgments of the exact clips it will be judged on. With a single clip per prompt and generator, we cannot separate repeatable stylistic strengths from unusually good draws. Only one of eight creative categories kept the same leader across development partitions. Repeated validation inspection limits the strength of any subgroup result.
 
 The next useful input is an independent set of creative briefs with blinded human preferences and repeated draws from version-matched generators. Further modeling is deferred. The [technical report](../portfolio/site/report.md) gives the denominators, uncertainty procedure and precision scenarios, with [source credits](../portfolio/site/sources.txt).
-
 
 ### Reproducing a decision without a backend
 

@@ -1,4 +1,16 @@
-# Distribution and reproducibility · 0.2.0
+# Distribution and reproducibility
+
+## Interactive site and release verification
+
+The [v0.3.0 website](https://soyelshyngys.github.io/FrameBench/) runs the historical word model in the browser and presents one recorded contemporary forecast. The [research report](../portfolio/site/report.md) describes the limits of the validation evidence. The site includes credited development aggregates, the already public historical fit, three historical examples with recorded credit, and original artwork. [Data sources and transformations](../portfolio/site/sources.txt) · [Terms](../THIRD_PARTY.md).
+
+The public Python runtime remains at v0.2.0. The release adds research communication, scientific diagnostics and a browser interface. It leaves the frozen models, evaluation design and study conclusions unchanged. GitHub Pages serves only the 16 files under [portfolio/site](../portfolio/site/index.html), with an empty .nojekyll deployment marker. Never deploy the Python checkout or a local history database.
+
+Run the clean-tree verifier below before installing anything. It checks the final publication files, reconstructs the reviewed website inventory and then authenticates the original public inventory. Run `node --test portfolio/historical.test.mjs` for browser-model unit tests. With the README preview server running, `node scripts/check_portfolio.mjs` exercises the static interface on macOS with Chrome and Node 24.
+
+The pre-release Chrome regression covered eight routes at five widths. A separate macOS WKWebView smoke test covered desktop and phone widths. Firefox, the Safari application, physical phones and screen readers were not verified. Automated accessibility checks cannot certify accessibility. The optional private playback check initially failed a combined decoder assertion. The unchanged rerun passed ten clips across six validation cases. No individual cause was established. Neither online playback nor provider footage ships with this site.
+
+## Original v0.2.0 distributions
 
 Both archives are local source distributions for a POSIX shell. Verification used macOS 27.0.1 arm64 and CPython 3.12.14. Only the tested platform is claimed. The semantic environment has its own macOS arm64 lock. Install uv 0.9.8 first if needed. The clean checks used an existing uv executable and cached dependency wheels. A new machine may need network access for Python packages.
 
