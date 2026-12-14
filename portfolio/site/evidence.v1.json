@@ -1,0 +1,937 @@
+{
+  "demo": {
+    "dataset": "datapoint",
+    "definition": "Saved MiniLM forecast averaged over 13 opponents",
+    "partition": "original example",
+    "prompt": "A red canoe crosses a misty lake at dawn. The camera follows low over the water as a heron lifts off.",
+    "scores": {
+      "flux-3-video": 0.5520977201985493,
+      "gemini-omni-1.1-flash": 0.5675654193326657,
+      "grok-imagine-1.5": 0.48375752377481596,
+      "happyhorse-1.1": 0.49006758094173936,
+      "kling-3.0-pro": 0.5076380372632514,
+      "ltx-2.5-pro": 0.47350186232250674,
+      "minimax-h3-max": 0.5385185467065716,
+      "pika-2.5": 0.37405275398144566,
+      "pixverse-v6": 0.5018924480405733,
+      "ray-3.2": 0.493855251555396,
+      "seedance-2.5": 0.5691772855829412,
+      "veo-3.1": 0.4531829165446206,
+      "vidu-q3-pro": 0.4317346074081134,
+      "wan-3.0": 0.5629580463468098
+    },
+    "sha256": "d6da3ca8736153264184f9c6aab2746d247d2c28aa9f71c27cd23eb5c986810c",
+    "source": "docs/modern-v2/workbench/codex-trace.json",
+    "unit": "fraction"
+  },
+  "explorer": {
+    "categories": [
+      {
+        "task": "ads_product",
+        "train": {
+          "groups": 24,
+          "prompts": 26,
+          "winner": "seedance-2.5"
+        },
+        "validation": {
+          "groups": 5,
+          "prompts": 5,
+          "winner": "wan-3.0"
+        }
+      },
+      {
+        "task": "cinematic_camera",
+        "train": {
+          "groups": 23,
+          "prompts": 29,
+          "winner": "gemini-omni-1.1-flash"
+        },
+        "validation": {
+          "groups": 4,
+          "prompts": 6,
+          "winner": "wan-3.0"
+        }
+      },
+      {
+        "task": "human_motion",
+        "train": {
+          "groups": 29,
+          "prompts": 29,
+          "winner": "seedance-2.5"
+        },
+        "validation": {
+          "groups": 6,
+          "prompts": 6,
+          "winner": "minimax-h3-max"
+        }
+      },
+      {
+        "task": "multi_subject_interaction",
+        "train": {
+          "groups": 26,
+          "prompts": 27,
+          "winner": "kling-3.0-pro"
+        },
+        "validation": {
+          "groups": 6,
+          "prompts": 6,
+          "winner": "wan-3.0"
+        }
+      },
+      {
+        "task": "permanence_state",
+        "train": {
+          "groups": 23,
+          "prompts": 24,
+          "winner": "seedance-2.5"
+        },
+        "validation": {
+          "groups": 5,
+          "prompts": 5,
+          "winner": "gemini-omni-1.1-flash"
+        }
+      },
+      {
+        "task": "physics_causality",
+        "train": {
+          "groups": 27,
+          "prompts": 29,
+          "winner": "seedance-2.5"
+        },
+        "validation": {
+          "groups": 6,
+          "prompts": 6,
+          "winner": "minimax-h3-max"
+        }
+      },
+      {
+        "task": "stylized_animation",
+        "train": {
+          "groups": 27,
+          "prompts": 27,
+          "winner": "gemini-omni-1.1-flash"
+        },
+        "validation": {
+          "groups": 6,
+          "prompts": 6,
+          "winner": "gemini-omni-1.1-flash"
+        }
+      },
+      {
+        "task": "text_in_video",
+        "train": {
+          "groups": 19,
+          "prompts": 27,
+          "winner": "gemini-omni-1.1-flash"
+        },
+        "validation": {
+          "groups": 2,
+          "prompts": 5,
+          "winner": "ray-3.2"
+        }
+      }
+    ],
+    "dataset": "datapoint",
+    "definitions": {
+      "categories": "Leader ID by task and split. Counts are prompts and distinct groups.",
+      "panels": {
+        "fixed": "Mean share of the training-selected constant.",
+        "full_gap": "All-vote maximum minus fixed, paired within prompt.",
+        "half_agreement": "Frequency of identical winners across the two halves.",
+        "half_disjoint": "Pick on five votes, score both choices on the other five.",
+        "half_in_sample": "Pick and score on five votes, minus fixed on those votes.",
+        "half_optimism": "Paired same-half minus disjoint gain.",
+        "oracle": "Mean of each prompt's maximum observed share."
+      },
+      "power": {
+        "mde80": "Detectable gain at 80% power for the stated group count.",
+        "n80": "Independent groups for 80% power at a gain of 0.01.",
+        "partition": "planning scenarios only",
+        "probability": "Chance of positive lower 95% limit at a gain of 0.01.",
+        "sd": "Assumed paired group SD in fractional share."
+      },
+      "semantic": {
+        "delta": "Paired utility minus fixed. ci95 belongs to this difference.",
+        "max_abstention_gain": "Mean positive part of prompt gain, then group macro.",
+        "switches": "Changed validation prompts. Better and worse count gain signs.",
+        "utility": "Group mean observed share for the frozen MiniLM choices."
+      }
+    },
+    "denominator": "See datapoint.validation",
+    "method": "Equal group weight, 5000 paired bootstrap draws, seed 62026. See report.",
+    "panels": {
+      "fixed": {
+        "ci95": [
+          0.5396086369770581,
+          0.5971002024291497
+        ],
+        "mean": 0.5699730094466937
+      },
+      "full_gap": {
+        "ci95": [
+          0.1098498650472335,
+          0.16801788124156541
+        ],
+        "mean": 0.137280701754386
+      },
+      "half_agreement": {
+        "ci95": [
+          0.2823550575657895,
+          0.4671827885142544
+        ],
+        "mean": 0.3728841145833333
+      },
+      "half_disjoint": {
+        "ci95": [
+          0.06721965341915526,
+          0.12767307626412858
+        ],
+        "mean": 0.09609585863697752
+      },
+      "half_in_sample": {
+        "ci95": [
+          0.12485992390456375,
+          0.18143214505050284
+        ],
+        "mean": 0.1513488687162626
+      },
+      "half_optimism": {
+        "ci95": [
+          0.04773068818003559,
+          0.06259530050712749
+        ],
+        "mean": 0.05525301007928503
+      },
+      "oracle": {
+        "ci95": [
+          0.6917999325236167,
+          0.7231789811066127
+        ],
+        "mean": 0.7072537112010796
+      }
+    },
+    "partition": "validation",
+    "power": [
+      {
+        "groups": 38,
+        "mde80": 0.022723856775061155,
+        "n80": 197,
+        "probability": 0.23358811228134374,
+        "sd": 0.05
+      },
+      {
+        "groups": 38,
+        "mde80": 0.04544771355012231,
+        "n80": 785,
+        "probability": 0.08955140908843606,
+        "sd": 0.1
+      },
+      {
+        "groups": 38,
+        "mde80": 0.06817157032518346,
+        "n80": 1766,
+        "probability": 0.06069049332234276,
+        "sd": 0.15
+      }
+    ],
+    "repeats": 512,
+    "semantic": {
+      "better": 1,
+      "ci95": [
+        -0.00870698380566802,
+        0.0008097165991902805
+      ],
+      "delta": -0.003087044534412959,
+      "max_abstention_gain": 0.0004048582995951403,
+      "switches": 3,
+      "utility": 0.5668859649122807,
+      "worse": 2
+    },
+    "sha256": "a9f78ef29a1b29ff4330f3c819146e9eca2ec64841968b174895c97a888892a4",
+    "source": "Phase 7A diagnostics.json",
+    "unit": "fraction",
+    "votes_per_edge": 10
+  },
+  "phase": "f67d7de4b914062f2140bbbf15505934062e9633",
+  "schema": 1,
+  "studies": {
+    "datapoint": {
+      "criterion": "Prompt fulfillment & overall quality",
+      "dataset": "datapoint",
+      "definition": "Mean vote share over clip pairs, opponents, prompts in group, then groups.",
+      "fixed": "seedance-2.5",
+      "interval": "95% percentile, 5000 whole-group resamples",
+      "revision": "49295b5d625c04480c92c33a2b4c502bf571110b",
+      "seed": 62026,
+      "train": {
+        "comparisons": 19838,
+        "groups": 186,
+        "opponents": 13,
+        "partition": "train",
+        "prompts": 218,
+        "rows": [
+          {
+            "ci95": [
+              0.5472770196,
+              0.5748829956
+            ],
+            "id": "flux-3-video",
+            "utility": 0.5609318996
+          },
+          {
+            "ci95": [
+              0.5570574855,
+              0.5867180176
+            ],
+            "id": "gemini-omni-1.1-flash",
+            "utility": 0.5718775848
+          },
+          {
+            "ci95": [
+              0.4556932382,
+              0.4893370899
+            ],
+            "id": "grok-imagine-1.5",
+            "utility": 0.4724186656
+          },
+          {
+            "ci95": [
+              0.4799963813,
+              0.5085700993
+            ],
+            "id": "happyhorse-1.1",
+            "utility": 0.4943065895
+          },
+          {
+            "ci95": [
+              0.509491229,
+              0.5407161566
+            ],
+            "id": "kling-3.0-pro",
+            "utility": 0.5248724841
+          },
+          {
+            "ci95": [
+              0.4538389165,
+              0.4899338296
+            ],
+            "id": "ltx-2.5-pro",
+            "utility": 0.4718052109
+          },
+          {
+            "ci95": [
+              0.5261921009,
+              0.5559229391
+            ],
+            "id": "minimax-h3-max",
+            "utility": 0.5411772815
+          },
+          {
+            "ci95": [
+              0.3340007237,
+              0.3691791598
+            ],
+            "id": "pika-2.5",
+            "utility": 0.3513199614
+          },
+          {
+            "ci95": [
+              0.4790456989,
+              0.5089785808
+            ],
+            "id": "pixverse-v6",
+            "utility": 0.4940894679
+          },
+          {
+            "ci95": [
+              0.4780732182,
+              0.512587021
+            ],
+            "id": "ray-3.2",
+            "utility": 0.4951440585
+          },
+          {
+            "ci95": [
+              0.5691135063,
+              0.5985939654
+            ],
+            "id": "seedance-2.5",
+            "utility": 0.5839915908
+          },
+          {
+            "ci95": [
+              0.4323059691,
+              0.4681777295
+            ],
+            "id": "veo-3.1",
+            "utility": 0.4502688172
+          },
+          {
+            "ci95": [
+              0.4077472774,
+              0.4344983802
+            ],
+            "id": "vidu-q3-pro",
+            "utility": 0.4209746347
+          },
+          {
+            "ci95": [
+              0.5534278502,
+              0.5805318617
+            ],
+            "id": "wan-3.0",
+            "utility": 0.5668217535
+          }
+        ],
+        "sha256": "a239a06cc3e4aa3941a079382890c56b7f07c9882f718740fc50d52ab0983818",
+        "source": "modern-v2/development/datapoint/train.jsonl",
+        "votes": 198380
+      },
+      "unit": "fraction",
+      "validation": {
+        "comparisons": 4095,
+        "groups": 38,
+        "opponents": 13,
+        "partition": "validation",
+        "prompts": 45,
+        "rows": [
+          {
+            "ci95": [
+              0.5262769906,
+              0.5912972335
+            ],
+            "id": "flux-3-video",
+            "utility": 0.5595816464
+          },
+          {
+            "ci95": [
+              0.5605250506,
+              0.6225253036
+            ],
+            "id": "gemini-omni-1.1-flash",
+            "utility": 0.5925607287
+          },
+          {
+            "ci95": [
+              0.4225202429,
+              0.4986348684
+            ],
+            "id": "grok-imagine-1.5",
+            "utility": 0.4615890688
+          },
+          {
+            "ci95": [
+              0.4647773279,
+              0.5297587719
+            ],
+            "id": "happyhorse-1.1",
+            "utility": 0.4982118758
+          },
+          {
+            "ci95": [
+              0.4667661943,
+              0.5524974696
+            ],
+            "id": "kling-3.0-pro",
+            "utility": 0.5099865047
+          },
+          {
+            "ci95": [
+              0.3800236167,
+              0.4684564777
+            ],
+            "id": "ltx-2.5-pro",
+            "utility": 0.424122807
+          },
+          {
+            "ci95": [
+              0.5543522267,
+              0.6269256073
+            ],
+            "id": "minimax-h3-max",
+            "utility": 0.5907894737
+          },
+          {
+            "ci95": [
+              0.3003711201,
+              0.3662955466
+            ],
+            "id": "pika-2.5",
+            "utility": 0.3325236167
+          },
+          {
+            "ci95": [
+              0.4755735493,
+              0.5402867746
+            ],
+            "id": "pixverse-v6",
+            "utility": 0.5076248313
+          },
+          {
+            "ci95": [
+              0.4475708502,
+              0.5358299595
+            ],
+            "id": "ray-3.2",
+            "utility": 0.4914473684
+          },
+          {
+            "ci95": [
+              0.539608637,
+              0.5971002024
+            ],
+            "id": "seedance-2.5",
+            "utility": 0.5699730094
+          },
+          {
+            "ci95": [
+              0.4000822368,
+              0.4767712551
+            ],
+            "id": "veo-3.1",
+            "utility": 0.4393556005
+          },
+          {
+            "ci95": [
+              0.4088006073,
+              0.4771305668
+            ],
+            "id": "vidu-q3-pro",
+            "utility": 0.4409919028
+          },
+          {
+            "ci95": [
+              0.5516160594,
+              0.6099881916
+            ],
+            "id": "wan-3.0",
+            "utility": 0.5812415655
+          }
+        ],
+        "sha256": "1ce9f6de0c854cc5b3f19b5a65dbd358bbc6dc0350b3779cb2d51671d0a335c5",
+        "source": "modern-v2/development/datapoint/validation.jsonl",
+        "votes": 40950
+      }
+    },
+    "historical": {
+      "criterion": "Overall",
+      "dataset": "historical",
+      "definition": "Mean Overall credit (1, \u00bd, 0) over opponents, then prompts.",
+      "fixed": "kling1.5",
+      "interval": "95% percentile, 5000 whole-group resamples",
+      "revision": "89761f427d55c9b84ec1d0899e250ae85678ceae",
+      "seed": 1729,
+      "train": {
+        "comparisons": 14784,
+        "groups": 135,
+        "opponents": 11,
+        "partition": "train",
+        "prompts": 224,
+        "rows": [
+          {
+            "ci95": [
+              0.4144945963,
+              0.4725253623
+            ],
+            "id": "CogVideoX",
+            "utility": 0.4488636364
+          },
+          {
+            "ci95": [
+              0.1523125997,
+              0.1893952105
+            ],
+            "id": "easyanimatev4",
+            "utility": 0.1649756494
+          },
+          {
+            "ci95": [
+              0.604197708,
+              0.6777715476
+            ],
+            "id": "gen3",
+            "utility": 0.6298701299
+          },
+          {
+            "ci95": [
+              0.5065379826,
+              0.6608860607
+            ],
+            "id": "kling",
+            "utility": 0.6022727273
+          },
+          {
+            "ci95": [
+              0.7591876209,
+              0.8571222344
+            ],
+            "id": "kling1.5",
+            "utility": 0.8216314935
+          },
+          {
+            "ci95": [
+              0.3839362549,
+              0.4463130367
+            ],
+            "id": "luma",
+            "utility": 0.4052353896
+          },
+          {
+            "ci95": [
+              0.4652395973,
+              0.558349452
+            ],
+            "id": "luma1.6",
+            "utility": 0.4969561688
+          },
+          {
+            "ci95": [
+              0.7408121266,
+              0.7957923343
+            ],
+            "id": "minimax",
+            "utility": 0.760349026
+          },
+          {
+            "ci95": [
+              0.1896635814,
+              0.2443181818
+            ],
+            "id": "opensora1.2",
+            "utility": 0.2075892857
+          },
+          {
+            "ci95": [
+              0.359727389,
+              0.4090909091
+            ],
+            "id": "qingying",
+            "utility": 0.3798701299
+          },
+          {
+            "ci95": [
+              0.5990820071,
+              0.6691403834
+            ],
+            "id": "tongyi",
+            "utility": 0.6296672078
+          },
+          {
+            "ci95": [
+              0.4229522328,
+              0.477472224
+            ],
+            "id": "vidu",
+            "utility": 0.4527191558
+          }
+        ],
+        "sha256": "3dd447a424d04178b33fd1a873faaf176e29d9c9627ea20462b950582955a5b7",
+        "source": "rewardbench/development/train_overall.jsonl",
+        "votes": null
+      },
+      "unit": "fraction",
+      "validation": {
+        "comparisons": 3102,
+        "groups": 30,
+        "opponents": 11,
+        "partition": "validation",
+        "prompts": 47,
+        "rows": [
+          {
+            "ci95": [
+              0.4103535354,
+              0.5439894153
+            ],
+            "id": "CogVideoX",
+            "utility": 0.4912959381
+          },
+          {
+            "ci95": [
+              0.1218173242,
+              0.1794886364
+            ],
+            "id": "easyanimatev4",
+            "utility": 0.1441005803
+          },
+          {
+            "ci95": [
+              0.5396260997,
+              0.7290246212
+            ],
+            "id": "gen3",
+            "utility": 0.6537717602
+          },
+          {
+            "ci95": [
+              0.5250764107,
+              0.6430155211
+            ],
+            "id": "kling",
+            "utility": 0.580270793
+          },
+          {
+            "ci95": [
+              0.7412563131,
+              0.8484848485
+            ],
+            "id": "kling1.5",
+            "utility": 0.7969052224
+          },
+          {
+            "ci95": [
+              0.2828978333,
+              0.4353535354
+            ],
+            "id": "luma",
+            "utility": 0.3520309478
+          },
+          {
+            "ci95": [
+              0.40800581,
+              0.5488658217
+            ],
+            "id": "luma1.6",
+            "utility": 0.4680851064
+          },
+          {
+            "ci95": [
+              0.7649339454,
+              0.8396464646
+            ],
+            "id": "minimax",
+            "utility": 0.8027079304
+          },
+          {
+            "ci95": [
+              0.1293686869,
+              0.2096782525
+            ],
+            "id": "opensora1.2",
+            "utility": 0.1615087041
+          },
+          {
+            "ci95": [
+              0.3500777512,
+              0.5129922497
+            ],
+            "id": "qingying",
+            "utility": 0.4245647969
+          },
+          {
+            "ci95": [
+              0.6130528256,
+              0.7386363636
+            ],
+            "id": "tongyi",
+            "utility": 0.6856866538
+          },
+          {
+            "ci95": [
+              0.3863636364,
+              0.512987013
+            ],
+            "id": "vidu",
+            "utility": 0.4390715667
+          }
+        ],
+        "sha256": "23f9d2a0df23177463816ae4f914de109af46179a719ebb16cbb60a0ef0d1f5f",
+        "source": "rewardbench/development/validation_overall.jsonl",
+        "votes": null
+      }
+    },
+    "rapidata": {
+      "criterion": "Prompt alignment",
+      "dataset": "rapidata",
+      "definition": "Mean vote share over clip pairs, opponents, prompts in group, then groups.",
+      "fixed": "veo31",
+      "interval": "95% percentile, 5000 whole-group resamples",
+      "revision": "0bead99bda127232c0d1b07247cd17d878fce442",
+      "seed": 62026,
+      "train": {
+        "comparisons": 4785,
+        "groups": 28,
+        "opponents": 9,
+        "partition": "train",
+        "prompts": 55,
+        "rows": [
+          {
+            "ci95": [
+              0.3796810721,
+              0.4504083882
+            ],
+            "id": "alpha",
+            "utility": 0.4141615203
+          },
+          {
+            "ci95": [
+              0.4457227573,
+              0.4942291577
+            ],
+            "id": "hunyuan",
+            "utility": 0.4711797963
+          },
+          {
+            "ci95": [
+              0.4135617517,
+              0.4545912909
+            ],
+            "id": "mochi-1-24-7-25",
+            "utility": 0.4323675694
+          },
+          {
+            "ci95": [
+              0.4874556975,
+              0.5211226187
+            ],
+            "id": "pika2.2",
+            "utility": 0.5041102637
+          },
+          {
+            "ci95": [
+              0.4041918085,
+              0.4427517103
+            ],
+            "id": "ray2",
+            "utility": 0.4229690862
+          },
+          {
+            "ci95": [
+              0.4967698326,
+              0.5491984787
+            ],
+            "id": "sora",
+            "utility": 0.522965615
+          },
+          {
+            "ci95": [
+              0.5183331542,
+              0.5735247327
+            ],
+            "id": "sora2-pro",
+            "utility": 0.5455993717
+          },
+          {
+            "ci95": [
+              0.5773930831,
+              0.6309408205
+            ],
+            "id": "veo3",
+            "utility": 0.6053732859
+          },
+          {
+            "ci95": [
+              0.5897767857,
+              0.6280668541
+            ],
+            "id": "veo31",
+            "utility": 0.6083840388
+          },
+          {
+            "ci95": [
+              0.4497700142,
+              0.4964626231
+            ],
+            "id": "wan2.1",
+            "utility": 0.4728894528
+          }
+        ],
+        "sha256": "de7f6eb6f15a14137edde3093b267a0d83b2a91cd4c8492120022a280c88f04e",
+        "source": "modern-v2/development/rapidata/train.jsonl",
+        "votes": 76710
+      },
+      "unit": "fraction",
+      "validation": {
+        "comparisons": 1044,
+        "groups": 6,
+        "opponents": 9,
+        "partition": "validation",
+        "prompts": 12,
+        "rows": [
+          {
+            "ci95": [
+              0.337964859,
+              0.4336733759
+            ],
+            "id": "alpha",
+            "utility": 0.3853475806
+          },
+          {
+            "ci95": [
+              0.4397689056,
+              0.547639555
+            ],
+            "id": "hunyuan",
+            "utility": 0.4822254936
+          },
+          {
+            "ci95": [
+              0.3775019675,
+              0.4755791612
+            ],
+            "id": "mochi-1-24-7-25",
+            "utility": 0.4234804724
+          },
+          {
+            "ci95": [
+              0.4718289435,
+              0.5431408227
+            ],
+            "id": "pika2.2",
+            "utility": 0.5125721634
+          },
+          {
+            "ci95": [
+              0.4132535282,
+              0.4923193489
+            ],
+            "id": "ray2",
+            "utility": 0.4531590528
+          },
+          {
+            "ci95": [
+              0.4584559774,
+              0.5823505853
+            ],
+            "id": "sora",
+            "utility": 0.5235466474
+          },
+          {
+            "ci95": [
+              0.4593518519,
+              0.581412037
+            ],
+            "id": "sora2-pro",
+            "utility": 0.5330324074
+          },
+          {
+            "ci95": [
+              0.5471325699,
+              0.6837041371
+            ],
+            "id": "veo3",
+            "utility": 0.6192304902
+          },
+          {
+            "ci95": [
+              0.5553497942,
+              0.6193004115
+            ],
+            "id": "veo31",
+            "utility": 0.5885596708
+          },
+          {
+            "ci95": [
+              0.4242227387,
+              0.53705378
+            ],
+            "id": "wan2.1",
+            "utility": 0.4788460215
+          }
+        ],
+        "sha256": "28c011542ab06e57eb39e293bce52c833cfc914aab8e5e1a486950908be10749",
+        "source": "modern-v2/development/rapidata/validation.jsonl",
+        "votes": 16739
+      }
+    }
+  }
+}

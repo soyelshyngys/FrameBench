@@ -1,14 +1,36 @@
 # FrameBench
 
-**[Watch the 1 min 47 s demo](docs/demo/framebench-0.2.mp4)** · [Quickstart](#quickstart) · [Technical case study](docs/case_study.md) · [Architecture](docs/architecture.md)
+[Watch the walkthrough](portfolio/media/framebench-0.3.mp4) · [Transcript](portfolio/media/transcript.md) · [Research report](portfolio/site/report.md)
 
-FrameBench tests whether a creative prompt can help choose a video generator that people prefer. Run the local workbench, compare a fixed choice with a text-based recommendation, then reveal the recorded human judgments. The browser, CLI and four MCP tools share one decision history.
+**An open-source experimental ML framework for human preference learning and video-generation model routing.**
 
-Across **three datasets**, the project audited **1,148,689 human preference votes** in two separate contemporary studies (823,169 Rapidata and 325,520 Datapoint AI), alongside 25,234 historical VideoGen-RewardBench comparisons.
+Can a model predict which generator people will prefer before anyone renders a clip? FrameBench compares text-conditioned rankings with strong fixed policies, records the decision, then reveals benchmark judgments. Python, the CLI, the local web workbench and MCP share one inference and replay implementation.
 
-**The result** — Among 14 contemporary generator candidates, MiniLM slightly improved pairwise log loss over Bradley–Terry. It changed only three of 45 validation choices and earned lower average utility than always selecting Seedance 2.5. Neither contemporary study advanced to testing.
+[Phase 7A technical report](portfolio/site/report.md) · [Technical case study](docs/case_study.md) · [Released architecture](https://github.com/soyelshyngys/FrameBench/blob/v0.2.0/docs/architecture.md) · [Run the workbench](https://github.com/soyelshyngys/FrameBench#quickstart)
 
-![Historical replay after revealing the recorded preference credits for kling1.5 and minimax](docs/demo/metadata-reveal.png)
+![FrameBench overview with a recorded forecast for an original canoe scene](portfolio/media/overview.jpg)
+
+## What did the prompt add?
+
+On 45 Datapoint AI validation prompts in 38 groups, training-selected Seedance 2.5 earned **57.00%** mean preference share. TF-IDF chose it every time. MiniLM changed three decisions and scored **56.69%**. The paired difference was −0.309 percentage points, with a 95% group interval of −0.871 to +0.081. The historical study also missed its registered primary objective. Neither contemporary study advanced to reserved evaluation.
+
+Phase 7A investigated why a much higher hindsight score did not translate into useful routing. Splitting the recorded votes revealed how much an observed winner can benefit from being chosen and scored by the same panel. **Adaptive experiments are paused** pending independent contemporary preference data with repeated generations.
+
+![The advantage from choosing in hindsight shrinks when different votes score the winner](portfolio/media/research.jpg)
+
+## Inspect the evidence
+
+The static research preview separates historical, Rapidata and Datapoint results. Filter the generator rankings, inspect how training and validation differ, or follow the split-panel experiment. The canoe example replays a public MiniLM forecast on an original prompt. In the Playground, the released historical word model runs entirely in the browser. Rank the Chinese cuisine and Western cuisine examples, then reveal their judgments. One switch helped and the other hurt. A custom prompt has no recorded result. The static demo has no server history. The separate local Python workbench supports genuine historical inference and metadata-only replay. The public distribution excludes contemporary weights, gated annotations and original footage.
+
+From the repository root, serve only the site folder and open [localhost](http://127.0.0.1:8877/).
+
+```sh
+python3 -m http.server 8877 --bind 127.0.0.1 --directory portfolio/site
+```
+
+Run the browser model tests with `node --test portfolio/historical.test.mjs` using Node 24. The static site needs no build step. Its [mobile view](portfolio/media/mobile.jpg) and [sources](portfolio/site/sources.txt) are included. The v0.3.0 website accompanies the unchanged v0.2.0 Python runtime.
+
+The software uses Apache-2.0. Benchmark data has [separate terms and attribution](portfolio/site/sources.txt).
 
 ## What you can run
 

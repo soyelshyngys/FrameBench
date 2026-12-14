@@ -72,6 +72,29 @@ def verify(root: Path) -> None:
                 ):
                     raise ValueError(f"Missing documentation target in {name}")
 
+    if manifest.get("version") == "0.3.0":
+        changes = manifest.pop("website")
+        updated = set(changes["added"]) | set(changes["previous"])
+        replaced = {"README.md", "docs/case_study.md", "scripts/check_public.py"}
+        if set(changes) != {"previous", "added"} or set(changes["previous"]) != replaced:
+            raise ValueError("Unexpected base changes")
+        # This verifier contains its own trust anchor. Validate its file entry above
+        # and review the script itself against the independent update sidecar.
+        additions = {k: files[k] for k in updated if k != "scripts/check_public.py"}
+        site_hash = hashlib.sha256(json.dumps(additions, sort_keys=True).encode()).hexdigest()
+        if site_hash != "2d09bb81a97d789c33369b23dd55d0a5655118d0cd0eee75b6e2f6b6cf557751":
+            raise ValueError("Website inventory changed")
+        for name in changes["added"]:
+            del files[name]
+        files.update(changes["previous"])
+        manifest["version"] = "0.2.0"
+        previous = dict(manifest, pre_publication=prior)
+        archived = (json.dumps(previous, sort_keys=True, indent=2) + chr(10)).encode()
+        if hashlib.sha256(archived).hexdigest() != (
+            "d0419fae587704c6d7798ad849b95407b6fffaa89dfd2ebf1b11c2cea68f468a"
+        ):
+            raise ValueError("Frozen v0.2.0 inventory changed")
+
     for name in ADDED:
         del files[name]
     files.update(prior)
