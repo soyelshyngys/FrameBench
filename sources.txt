@@ -1,0 +1,33 @@
+FrameBench | Research preview | Aggregate schema v1
+
+FrameBench software is available under Apache-2.0. See LICENSE.txt.
+The original FrameBench concept illustrations depict a fictional brief. They are not benchmark clips or frames. Model markers distinguish rows and are not vendor logos.
+
+Datapoint AI — Text-to-Video Human Preferences 326K
+https://huggingface.co/datasets/datapointai/text-to-video-human-preferences-326k/tree/49295b5d625c04480c92c33a2b4c502bf571110b
+Metadata under CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+FrameBench selected the complete original cohort, canonicalized sides, grouped prompts and computed raw vote share summaries, resampled intervals and simulated panel allocations. No attempts at re-identification. No provider media rights are asserted.
+
+Rapidata — Text-to-Video Human Preferences 823K
+https://huggingface.co/datasets/Rapidata/text-to-video-human-preferences-823k/tree/0bead99bda127232c0d1b07247cd17d878fce442
+Apache-2.0. FrameBench selected the common alignment cohort, canonicalized sides and averaged vote shares across recorded clip pairs, opponents, prompts within family and families.
+
+KlingAI Research — VideoGen-RewardBench
+https://huggingface.co/datasets/KlingTeam/VideoGen-RewardBench/tree/89761f427d55c9b84ec1d0899e250ae85678ceae
+Apache-2.0. FrameBench reconciled Overall annotations and averaged complete-slate win, half-tie and loss credits equally over opponents and prompts. Individual annotation panel sizes are unknown.
+
+All leaderboard intervals use paired whole-family resampling conditional on the observed data. Ranking changes compare two descriptive samples. Distinct studies cannot be ranked against each other. The contemporary demonstration is a saved MiniLM forecast from an original example in the public MCP trace, with no benchmark outcome.
+https://github.com/soyelshyngys/FrameBench/blob/v0.2.0/docs/modern-v2/workbench/codex-trace.json
+
+See evidence.v1.json for the aggregate study identities, source versions, denominators, bootstrap seeds and artifact checksums. See report.md for the estimator definitions. No endorsement implied.
+
+FrameBench v0.3.0 visualization release candidate
+analysis.v1.json contains validation aggregates for observed matchups, routing scores and forecast quality. Datapoint task averages require at least five contributing validation families. The research explorer separately reports the winning names and sample sizes for all eight tasks. Intervals describe families of prompts conditional on the recorded clips and frozen strategies.
+
+historical.v1.json contains the previously released historical TF-IDF model and three illustrative VideoGen-RewardBench validation prompts. judgments.v1.json contains the associated observed credit for the 12 historical generators. The browser requests that file only after a decision and an explicit reveal. These examples are public, not blinded. The model, prompts and recorded credits derive from FrameBench v0.2.0 under the terms above.
+https://github.com/soyelshyngys/FrameBench/blob/v0.2.0/reports/evidence/phase3b/fit.json.gz
+https://github.com/soyelshyngys/FrameBench/blob/v0.2.0/experiments/workbench-v1/cases.json
+https://github.com/soyelshyngys/FrameBench/blob/v0.2.0/reports/evidence/phase3a/results.json
+
+No contemporary training or validation prompts, per-case judgments, models, annotator identifiers, cached footage or sealed test outcomes are distributed in this site. This website does not invoke generation services.
+
