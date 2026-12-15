@@ -32,6 +32,36 @@ def scan(name: str, raw: bytes) -> None:
         raise ValueError(f"Possible credential or identifier in {name}")
 
 
+def restore_release(manifest: dict) -> None:
+    """Validate the documentation update, then reconstruct the v0.3.0 release."""
+    previous = manifest.pop("maintenance")
+    edited = {
+        "README.md",
+        "docs/distribution.md",
+        "portfolio/site/pages.js",
+        "portfolio/site/site.js",
+        "tests/test_public.py",
+    }
+    if set(previous) != edited | {"scripts/check_public.py"}:
+        raise ValueError("Unexpected maintenance paths")
+
+    # The verifier checks its own entry on disk. Including that entry in
+    # the digest stored here would make the digest depend on itself.
+    files = manifest["files"]
+    current = json.dumps({name: files[name] for name in edited}, sort_keys=True).encode()
+    if hashlib.sha256(current).hexdigest() != (
+        "924669c069741a17afe69b687b13480ebb7abce2152e71e259e347a96a4772cf"
+    ):
+        raise ValueError("Maintenance edits changed")
+
+    files.update(previous)
+    release = (json.dumps(manifest, sort_keys=True, indent=2) + "\n").encode()
+    if hashlib.sha256(release).hexdigest() != (
+        "57324b2414d86ae087cdb447f99c550e6a0b08728d24e7e80831c533241cdc75"
+    ):
+        raise ValueError("Release inventory changed")
+
+
 def verify(root: Path) -> None:
     paths = {}
     for path in root.rglob("*"):
@@ -50,11 +80,6 @@ def verify(root: Path) -> None:
     if files.keys() != paths.keys():
         raise ValueError(f"Unexpected or missing files {sorted(files.keys() ^ paths.keys())}")
 
-    # Reverse just the publication edits to authenticate every other entry against
-    # the independently reviewed archive, including screenshots and footage exclusions.
-    prior = manifest.pop("pre_publication")
-    if set(prior) != EDITED:
-        raise ValueError("Unexpected publication changes")
     allowed = set(paths) | {INDEX}
     for name, path in paths.items():
         data = path.read_bytes()
@@ -71,6 +96,15 @@ def verify(root: Path) -> None:
                     or dest.relative_to(root).as_posix() not in allowed
                 ):
                     raise ValueError(f"Missing documentation target in {name}")
+
+    if "maintenance" in manifest:
+        restore_release(manifest)
+
+    # Reverse just the publication edits to authenticate every other entry against
+    # the independently reviewed archive, including screenshots and footage exclusions.
+    prior = manifest.pop("pre_publication")
+    if set(prior) != EDITED:
+        raise ValueError("Unexpected publication changes")
 
     if manifest.get("version") == "0.3.0":
         # Restore the independently reviewed update before checking the website

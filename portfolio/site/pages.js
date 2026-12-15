@@ -783,12 +783,12 @@ export function createPages({
  <h2>${stages[layer][1]}</h2><p>${stages[layer][2]}</p>
  <a href="${git + gh + stages[layer][3]}">View implementation ${icon("up")}</a></section>
  <p class="fine">This static site runs the published historical scoring rule in JavaScript. Its results stay in memory and never write to the local workbench.</p>
- <h2>How an AI assistant uses FrameBench</h2>
+ <h2>Replay a decision with MCP</h2>
  <p>The Model Context Protocol (MCP) lets another application call four local tools. Explore the request shapes below. This walkthrough does not connect to a server.</p>
  <div class="toolbox"><div class="stepList">${tools.map(([name], i) => tab("tool", i, name, tool)).join("")}</div>
  <div><h3>${item[1]}</h3><p>${item[2]}</p><pre>${escape(JSON.stringify(item[3], null, 2))}</pre></div></div>
  <details class="explain"><summary>Inspect a real, recorded MCP call</summary>
- <p>In a separate authorized run, Codex requested a MiniLM ranking for “${escape(trace.prompt)}” and retrieved the saved decision. The top forecast was ${label(Object.keys(trace.scores).sort((l, r) => trace.scores[r] - trace.scores[l])[0])}. There were no recorded human judgments for this original prompt.</p>
+ <p>In this recorded run, the MCP client requested a MiniLM ranking for “${escape(trace.prompt)}” and retrieved the saved decision. The top forecast was ${label(Object.keys(trace.scores).sort((l, r) => trace.scores[r] - trace.scores[l])[0])}. There were no recorded human judgments for this original prompt.</p>
  <a href="${git + gh + trace.source}" class="textLink">Inspect the original trace ${icon("up")}</a></details>
  <h2>Run the released workbench</h2><p>From the public v0.2.0 checkout with uv installed. Open 127.0.0.1:8765 after startup. Historical inference is included. Contemporary fits require separate authorization and provisioning.</p>
  <div class="code"><pre>${cmd}</pre><button id="copyCmd" class="outline">Copy</button></div>

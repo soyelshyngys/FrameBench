@@ -39,3 +39,32 @@ def test_unlisted_and_rehashed_files(tmp_path: Path, monkeypatch: pytest.MonkeyP
     index.write_text(json.dumps(base))
     with pytest.raises(ValueError, match="Reviewed inventory"):
         guard.verify(tmp_path)
+
+
+def test_maintenance_keeps_the_release_intact(monkeypatch: pytest.MonkeyPatch) -> None:
+    root = Path(__file__).resolve().parents[1]
+    monkeypatch.syspath_prepend(str(root / "scripts"))
+    import check_public as guard
+
+    def inventory() -> dict:
+        return json.loads((root / guard.INDEX).read_bytes())
+
+    guard.restore_release(inventory())
+    updated = inventory()
+    updated["files"]["README.md"]["bytes"] += 1
+    with pytest.raises(ValueError, match="Maintenance edits"):
+        guard.restore_release(updated)
+
+    for section, name in (
+        ("maintenance", "README.md"),
+        ("files", "portfolio/site/historical.v1.json"),
+    ):
+        changed = inventory()
+        changed[section][name]["bytes"] += 1
+        with pytest.raises(ValueError, match="Release inventory"):
+            guard.restore_release(changed)
+
+    extra = inventory()
+    extra["maintenance"]["LICENSE"] = extra["files"]["LICENSE"]
+    with pytest.raises(ValueError, match="maintenance paths"):
+        guard.restore_release(extra)
