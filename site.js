@@ -196,7 +196,7 @@ function guide(i = 0) {
     ],
     [
       "Keep the answer separate",
-      "The Python workbench saves each prediction before looking up the result. A command line, web service and AI assistant can retrieve the same decision by its ID.",
+      "The Python workbench saves each prediction before looking up the result. Use the same ID to retrieve a decision from the command line, the HTTP service or an MCP client.",
       "#developers",
       "Trace a decision",
     ],
